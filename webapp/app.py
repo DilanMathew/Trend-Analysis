@@ -1047,7 +1047,7 @@ def api_baseline_requests(x_admin_password: str = Header(default="")):
     with LOCK:
         c = db()
         ids = [r[0] for r in c.execute("SELECT id FROM baseline_requests ORDER BY id DESC LIMIT 100")]
-        out = [bl.request_detail(c, i) for i in ids]
+        out = [d for d in (bl.request_detail(c, i) for i in ids) if d]  # skip requests of deleted projects
         c.close()
     for d in out:
         for a in d["approvals"]:
