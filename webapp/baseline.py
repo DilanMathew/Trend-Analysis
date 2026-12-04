@@ -45,8 +45,8 @@ MIGRATIONS = [
     "ALTER TABLE projects ADD COLUMN baseline_no INTEGER DEFAULT 0",
 ]
 PROGRESS = ("Completed", "In progress", "Yet to start")
-WORKFLOWS = {"baseline": "Setting up a baseline",
-             "addition": "Addition of milestones into baseline", "rebaseline": "Rebaseline of milestones"}
+WORKFLOWS = {"baseline": "Setting up a Project baseline",
+             "addition": "Addition of milestones into a baseline", "rebaseline": "Re-baselining the project"}
 KIND_LABELS = {"project": "Project creation", **WORKFLOWS}
 
 

@@ -987,7 +987,7 @@ def save_rebaseline(pid: str, rb: RebaselineIn, request: Request, _=Depends(requ
                 if not items:
                     raise HTTPException(400, "Change at least one baseline date or add a new milestone before submitting.")
                 if not bl.chain(c, pid, "rebaseline"):
-                    raise HTTPException(400, "Set the approval workflow 'Rebaseline of milestones' (Level 1 at least) above, save the project, then submit.")
+                    raise HTTPException(400, "Set the approval workflow 'Re-baselining the project' (Level 1 at least) above, save the project, then submit.")
                 if not rb.submitted_by.strip():
                     raise HTTPException(400, "Enter your name (Submitted by) before starting the approval workflow.")
                 for mid, old, new, _r in items:

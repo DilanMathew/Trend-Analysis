@@ -193,9 +193,9 @@ dialog .opts button{text-align:left;padding:10px 12px}
     <h3 style="margin:14px 0 2px">Approval workflow</h3>
     <p class="note" style="margin:0">Each request is approved in order: Level 1, then Level 2, then Level 3. The email receives the approval link; leave Level 2 or 3 empty if not needed.</p>
     <div class="wfgrid">
-      <div class="wf"><h4>For setting up a baseline</h4><table class="sheet"><thead><tr><th></th><th>Name</th><th>Email ID</th></tr></thead><tbody id="wf-baseline"></tbody></table></div>
-      <div class="wf"><h4>For addition of milestones into baseline</h4><table class="sheet"><thead><tr><th></th><th>Name</th><th>Email ID</th></tr></thead><tbody id="wf-addition"></tbody></table></div>
-      <div class="wf"><h4>For rebaseline of milestones</h4><table class="sheet"><thead><tr><th></th><th>Name</th><th>Email ID</th></tr></thead><tbody id="wf-rebaseline"></tbody></table></div>
+      <div class="wf"><h4>1. For setting up a Project baseline</h4><table class="sheet"><thead><tr><th></th><th>Name</th><th>Email ID</th></tr></thead><tbody id="wf-baseline"></tbody></table></div>
+      <div class="wf"><h4>2. For addition of milestones into a baseline</h4><table class="sheet"><thead><tr><th></th><th>Name</th><th>Email ID</th></tr></thead><tbody id="wf-addition"></tbody></table></div>
+      <div class="wf"><h4>3. Re-baselining the project</h4><table class="sheet"><thead><tr><th></th><th>Name</th><th>Email ID</th></tr></thead><tbody id="wf-rebaseline"></tbody></table></div>
     </div>
     <div class="row" style="margin-top:14px"><button type="button" class="primary" id="ps-save">Save project setup</button><button type="button" class="ghost" id="ps-del">Delete project</button><span class="toast" id="ps-toast" aria-live="polite"></span></div>
   </div>
@@ -802,7 +802,7 @@ $("ps-savems").addEventListener("click",()=>{
   const list=gatherMilestones();const drafts=list.filter(m=>{const ex=ps.setup.milestones.find(x=>x.id===m.id);return !ex||["Draft","Rejected"].includes(ex.baseline_status);});
   if(!drafts.length){sendMilestones(false);return;}
   const isFirst=!((ps.setup.project.baseline_no||0)>0)&&!ps.setup.milestones.some(m=>(m.baseline_status||"Approved")==="Approved");
-  const wfKey=isFirst?"baseline":"addition",wfLabel=isFirst?"setting up a baseline":"addition of milestones into baseline";
+  const wfKey=isFirst?"baseline":"addition",wfLabel=isFirst?"setting up a Project baseline":"addition of milestones into a baseline";
   const ch=chainText(wfKey);
   ask("Are the milestones complete?",`${drafts.length} milestone(s) are not yet in the baseline.<br><br><b>Yes</b> starts the approval workflow for ${isFirst?"creating the project's baseline":"addition into the baseline"}: ${ch||`<span class="bad">no workflow set - fill "For ${wfLabel}" above and save the project first</span>`}.<br><b>No</b> saves them as a draft.`,
     "Yes - start approval workflow","No - save as draft",y=>sendMilestones(y));
@@ -826,7 +826,7 @@ async function sendRebaseline(submit){
   catch(e){$("rb-toast").innerHTML=`<span class="bad">${e.message.split(" | ").map(esc).join("<br>")}</span>`;}
 }
 $("rb-save").addEventListener("click",()=>{collectRbNew();const n=Object.values(ps.rb.changes).filter(c=>c.nb).length,k=ps.rb.news.filter(m=>m.id||m.name).length;const ch=chainText("rebaseline");
-  ask("Is the rebaseline complete?",`${n} date change(s) and ${k} new milestone(s).<br><br><b>Yes</b> starts the rebaseline approval workflow: ${ch||'<span class="bad">no workflow set - fill "For rebaseline of milestones" above and save the project first</span>'}.<br><b>No</b> saves it as a draft.`,
+  ask("Is the rebaseline complete?",`${n} date change(s) and ${k} new milestone(s).<br><br><b>Yes</b> starts the rebaseline approval workflow: ${ch||'<span class="bad">no workflow set - fill "Re-baselining the project" above and save the project first</span>'}.<br><b>No</b> saves it as a draft.`,
     "Yes - start approval workflow","No - save as draft",y=>sendRebaseline(y));});
 $("rb-discard").addEventListener("click",async()=>{try{await api(`/api/projects/${encodeURIComponent(ps.pid)}/rebaseline`,{method:"DELETE"});ps.rb=null;ps.rbOpen=false;await load();await loadSetup();}catch(e){$("rb-toast").innerHTML=`<span class="bad">${esc(e.message)}</span>`;}});
 // ------------------------------------------------ baseline requests list
