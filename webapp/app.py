@@ -318,6 +318,16 @@ def startup():
         evaluate(c)
         c.close()
     threading.Thread(target=scheduler, daemon=True).start()
+    if os.environ.get("DEMO_SEED"):
+        def _demo():
+            import time
+            import demo_seed
+            time.sleep(3)
+            try:
+                demo_seed.run(f"http://127.0.0.1:{os.environ.get('PORT', '8000')}", DB_PATH)
+            except Exception as ex:
+                print("demo seed failed:", ex)
+        threading.Thread(target=_demo, daemon=True).start()
 
 
 @app.middleware("http")
